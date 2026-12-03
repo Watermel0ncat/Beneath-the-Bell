@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111313">
+    <title>Beneath the Bell — A Roguelike Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <div class="page-grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Beneath the Bell home">
+        <span class="wordmark-icon" aria-hidden="true">✳</span>
+        <span>BENEATH <span class="muted-word">THE</span> BELL</span>
+      </a>
+      <div class="topbar-center"><span class="live-dot"></span> <span id="topbar-tag">A STORY THAT REMEMBERS</span></div>
+      <span class="sound-toggle"><span aria-hidden="true">◖</span> AUDIO NOT INCLUDED</span>
+    </header>
+
+    <main class="game-shell">
+      <aside class="side-panel">
+        <div class="run-label"><span>YOUR DESCENT</span><span class="run-mark">NO. 001</span></div>
+        <div class="run-title">
+          <div class="chapter-mark" id="chapter-label">CHAPTER I — THE SUNKEN CITY</div>
+          <h1 id="chapter-heading">The last light below.</h1>
+          <p id="chapter-description">Every door remembers the ones who came before. Choose carefully.</p>
+        </div>
+
+        <div class="stats-card">
+          <div class="stat-row">
+            <span class="stat-label"><span class="stat-icon heart">♥</span> VITALITY</span>
+            <span class="stat-value" id="health-value">8 / 8</span>
+          </div>
+          <div class="health-track"><span id="health-bar"></span></div>
+          <div class="stat-row smaller-stat">
+            <span class="stat-label"><span class="stat-icon coin">◉</span> SHARDS</span>
+            <span class="stat-value" id="shards-value">0</span>
+          </div>
+          <div class="stat-row smaller-stat">
+            <span class="stat-label"><span class="stat-icon steps">↘</span> EVENTS CLEARED</span>
+            <span class="stat-value" id="events-value">0 / 30</span>
+          </div>
+        </div>
+
+        <section class="inventory">
+          <div class="section-heading"><span>KEPT CLOSE</span><span id="item-count">0 / 4</span></div>
+          <div id="inventory-list" class="inventory-list">
+            <div class="empty-inventory">The pockets are quiet.</div>
+          </div>
+        </section>
+
+        <div class="side-footer">
+          <span class="footer-sigil" aria-hidden="true">✳</span>
+          <span>THE DEEP IS LISTENING</span>
+        </div>
+      </aside>
+
+      <section class="story-panel" aria-live="polite">
+        <div class="story-topline">
+          <span id="screen-kicker">A NEW DESCENT</span>
+          <span id="story-progress">—</span>
+        </div>
+        <div id="scene-art" class="scene-art" aria-hidden="true"></div>
+        <div id="scene-content" class="scene-content"></div>
+      </section>
+
+      <aside class="map-panel">
+        <div class="map-heading">
+          <div>
+            <span class="eyebrow">THE WAY DOWN</span>
+            <h2>Route map</h2>
+          </div>
+          <span class="map-depth" id="map-depth">01</span>
+        </div>
+        <div class="map-illustration" id="map-illustration" aria-label="A winding route descending toward a bell">
+          <svg id="route-map-svg" viewBox="0 0 280 380" role="img" aria-labelledby="map-title">
+            <title id="map-title">Your route through the sunken city</title>
+            <path id="map-river" class="map-river" d="M140 18 C140 52 76 48 76 90 S202 118 202 156 S84 185 84 225 S178 260 178 297 S140 325 140 350"/>
+            <path id="map-river-soft" class="map-river-soft" d="M140 18 C140 52 76 48 76 90 S202 118 202 156 S84 185 84 225 S178 260 178 297 S140 325 140 350"/>
+            <g class="map-landmarks" id="map-landmarks">
+              <circle cx="140" cy="24" r="4"/><circle cx="76" cy="90" r="4"/>
+              <circle cx="202" cy="156" r="4"/><circle cx="84" cy="225" r="4"/>
+              <circle cx="178" cy="297" r="4"/><circle cx="140" cy="350" r="4"/>
+            </g>
+            <g class="map-labels">
+              <g id="map-chapter-labels"></g>
+              <text id="map-current-label" x="148" y="19">YOU ARE HERE</text>
+            </g>
+            <circle class="map-glow" id="map-glow" cx="140" cy="24" r="12"/>
+            <circle class="map-player" id="map-player" cx="140" cy="24" r="4"/>
+          </svg>
+        </div>
+        <div class="map-legend">
+          <div><span class="legend-dot encounter-dot"></span> ENCOUNTER</div>
+          <div><span class="legend-dot cache-dot"></span> CACHE</div>
+          <div><span class="legend-dot shrine-dot"></span> SHRINE</div>
+        </div>
+        <div class="map-note" id="map-note"><span>✧</span> Ten doors to the Warden.</div>
+      </aside>
+    </main>
+    <footer class="page-footer">
+      <span>A SMALL TALE ABOUT BIG DECISIONS</span>
+      <span>EVERY RUN IS A LITTLE DIFFERENT <span class="footer-star">✳</span></span>
+    </footer>
+    <div class="screen-scratch" id="screen-scratch" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
